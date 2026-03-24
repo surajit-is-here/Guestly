@@ -1,0 +1,111 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-4 mb-5">
+  <div class="row">
+    <div class="col-12 mb-4">
+      <h2 class="fw-bold">User Dashboard</h2>
+      <p class="text-muted">Manage your bookings, properties, and favorites in one place.</p>
+    </div>
+  </div>
+
+  <ul class="nav nav-pills mb-4" id="dashboard-tabs" role="tablist">
+    <li class="nav-item">
+      <button class="nav-link active fw-bold" id="trips-tab" data-bs-toggle="pill" data-bs-target="#trips" type="button" role="tab">
+        <i class="fa-solid fa-suitcase-rolling me-2"></i>My Trips
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link fw-bold" id="listings-tab" data-bs-toggle="pill" data-bs-target="#listings" type="button" role="tab">
+        <i class="fa-solid fa-house-chimney me-2"></i>Manage Listings
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link fw-bold" id="wishlist-tab" data-bs-toggle="pill" data-bs-target="#wishlist" type="button" role="tab">
+        <i class="fa-solid fa-heart me-2 text-danger"></i>Wishlist
+      </button>
+    </li>
+  </ul>
+
+  <div class="tab-content" id="dashboard-content">
+    
+    <div class="tab-pane fade show active" id="trips" role="tabpanel">
+      <div class="row">
+        <% if(myTrips.length > 0) { %>
+          <% for(let trip of myTrips) { %>
+            <div class="col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 shadow-sm border-0">
+                <img src="<%= trip.listing.image[0].url %>" class="card-img-top" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                  <h5 class="fw-bold"><%= trip.listing.title %></h5>
+                  <p class="text-muted small">
+                    <i class="fa-regular fa-calendar me-2"></i>
+                    <%= trip.checkIn.toDateString() %> - <%= trip.checkOut.toDateString() %>
+                  </p>
+                  <a href="/listings/<%= trip.listing._id %>" class="btn btn-outline-dark btn-sm w-100">View Property</a>
+                </div>
+              </div>
+            </div>
+          <% } %>
+        <% } else { %>
+          <div class="col-12 text-center py-5">
+            <h5 class="text-muted">No trips booked yet.</h5>
+            <a href="/listings" class="btn btn-danger mt-2">Explore Destinations</a>
+          </div>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="tab-pane fade" id="listings" role="tabpanel">
+      <div class="row">
+        <% if(myListings.length > 0) { %>
+          <% for(let listing of myListings) { %>
+            <div class="col-md-4 mb-4">
+              <div class="card shadow-sm h-100 border-0">
+                <img src="<%= listing.image[0].url %>" class="card-img-top" style="height: 180px; object-fit: cover;">
+                <div class="card-body">
+                  <h6 class="fw-bold"><%= listing.title %></h6>
+                  <div class="d-flex gap-2">
+                    <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark btn-sm flex-grow-1">Edit</a>
+                    <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST" class="flex-grow-1">
+                      <button class="btn btn-outline-danger btn-sm w-100" onclick="return confirm('Are you sure?')">Delete</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% } %>
+        <% } else { %>
+          <div class="col-12 text-center py-5">
+            <h5 class="text-muted">You haven't listed any properties yet.</h5>
+            <a href="/listings/new" class="btn btn-dark mt-2">Create New Listing</a>
+          </div>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="tab-pane fade" id="wishlist" role="tabpanel">
+      <div class="row">
+        <% if(wishlist && wishlist.length > 0) { %>
+          <% for(let list of wishlist) { %>
+            <div class="col-md-4 mb-3">
+              <div class="card border-0 shadow-sm h-100">
+                <img src="<%= list.image[0].url %>" class="card-img-top" style="height:150px; object-fit:cover">
+                <div class="card-body">
+                  <h6 class="fw-bold"><%= list.title %></h6>
+                  <p class="text-muted small"><%= list.location %>, <%= list.country %></p>
+                  <a href="/listings/<%= list._id %>" class="btn btn-sm btn-danger w-100">View Now</a>
+                </div>
+              </div>
+            </div>
+          <% } %>
+        <% } else { %>
+          <div class="col-12 text-center py-5">
+            <p class="text-muted">Your wishlist is empty.</p>
+            <a href="/listings" class="btn btn-outline-danger btn-sm">Browse Properties</a>
+          </div>
+        <% } %>
+      </div>
+    </div>
+
+  </div>
+</div>

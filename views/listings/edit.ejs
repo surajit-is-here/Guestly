@@ -1,0 +1,68 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-3">
+  <div class="col-8 offset-2">
+    <h2 class="mb-4 fw-bold">Edit your Listing</h2>
+    
+    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+      
+      <div class="mb-3">
+        <label for="title" class="form-label fw-semibold">Property Title</label>
+        <input name="listing[title]" value="<%= listing.title %>" type="text" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label fw-semibold">Description</label>
+        <textarea name="listing[description]" class="form-control" rows="5" required><%= listing.description %></textarea>
+      </div>
+
+      <div class="mb-3">
+        <p class="fw-semibold mb-2">Current Listing Images</p>
+        <div class="row">
+          <% if(listing.image && listing.image.length > 0) { %> 
+            <% for(let img of listing.image) { %>
+              <div class="col-md-3 mb-3">
+                <div class="card shadow-sm border-0">
+                  <img src="<%= img.url.replace('/upload', '/upload/w_200,h_150,c_fill') %>" 
+                       class="card-img-top rounded" 
+                       style="height: 100px; object-fit: cover;" />
+                </div>
+              </div>
+            <% } %> 
+          <% } %>
+        </div>
+
+        <label for="image" class="form-label fw-semibold mt-2">Upload More Photos</label>
+        <input name="listing[image]" type="file" class="form-control" multiple>
+        <div class="form-text">New photos will be added to your existing gallery.</div>
+      </div>
+
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label fw-semibold">Price per Night</label>
+          <div class="input-group">
+            <span class="input-group-text">₹</span>
+            <input name="listing[price]" value="<%= listing.price %>" type="number" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="mb-3 col-md-8">
+          <label for="location" class="form-label fw-semibold">Location</label>
+          <input name="listing[location]" value="<%= listing.location %>" type="text" class="form-control" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="country" class="form-label fw-semibold">Country</label>
+        <input name="listing[country]" value="<%= listing.country %>" type="text" class="form-control" required>
+      </div>
+
+      <div class="d-flex gap-3 mt-3">
+        <button class="btn btn-dark btn-lg flex-grow-1 shadow-sm">Save Changes</button>
+        <a href="/listings/<%= listing._id %>" class="btn btn-outline-secondary btn-lg px-4">Cancel</a>
+      </div>
+      
+    </form>
+    <br><br>
+  </div>
+</div>

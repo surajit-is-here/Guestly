@@ -1,0 +1,59 @@
+<nav class="navbar navbar-expand-lg border-bottom sticky-top bg-white">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-bold text-success d-flex align-items-center" href="/listings">
+      <i class="fa-solid fa-house-chimney me-2"></i> Guestly
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <form class="d-flex mx-auto position-relative" role="search" style="width: 400px">
+        <input
+          id="searchInput"
+          class="form-control rounded-pill me-2"
+          type="search"
+          placeholder="Search destinations"
+          autocomplete="off"
+        />
+        <button class="btn btn-success rounded-pill px-3" type="submit">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <div id="searchResults" class="search-results"></div>
+      </form>
+
+      <div class="navbar-nav ms-auto align-items-center">
+        <a class="nav-link fw-semibold" href="/listings"> Explore </a>
+
+        <% if(currUser) { %>
+          <a class="nav-link fw-semibold" href="/listings/new"> Add new Listing </a>
+          <a class="nav-link fw-bold text-primary" href="/dashboard">
+            <i class="fa-solid fa-gauge-high me-1"></i>Dashboard
+          </a>
+        <% } %>
+
+        <div class="dropdown ms-3">
+          <button class="btn border rounded-pill d-flex align-items-center bg-white shadow-sm" data-bs-toggle="dropdown">
+            <i class="fa-solid fa-bars me-2 text-muted"></i>
+            <i class="fa-solid fa-circle-user fa-xl text-secondary"></i>
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+            <% if(!currUser) { %>
+              <li><a class="dropdown-item fw-bold" href="/signup">Sign up</a></li>
+              <li><a class="dropdown-item" href="/login">Login</a></li>
+            <% } else { %>
+              <li><span class="dropdown-item-text text-muted small">Hi, <b><%= currUser.username %></b></span></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item text-danger fw-bold" href="/logout">Logout</a></li>
+            <% } %>
+            
+            <li><hr class="dropdown-divider" /></li>
+            <li><a class="dropdown-item" href="/listings">All Listings</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

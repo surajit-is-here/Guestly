@@ -1,0 +1,358 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-4 mb-5 show-container">
+  <div class="row">
+    <div class="col-12">
+      <h2 class="fw-bold mb-2"><%= listing.title %></h2>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="text-decoration-underline small fw-bold">
+          <i class="fa-solid fa-star"></i> <%= avgRating > 0 ? avgRating : "New"
+          %>
+          <span class="text-muted">,<%= listing.reviews.length %> reviews</span>
+          · <%= listing.location %>, <%= listing.country %>
+        </div>
+        <div class="d-flex gap-3">
+          <button
+            id="share-btn"
+            class="btn btn-link text-dark text-decoration-none small"
+          >
+            <i class="fa-regular fa-share-from-square me-2"></i>Share
+          </button>
+          <form action="/listings/<%= listing._id %>/wishlist" method="POST">
+            <button type="submit" class="btn btn-link text-dark text-decoration-none small p-0">
+              <% if(currUser && currUser.wishlist.includes(listing._id)) { %>
+                <i class="fa-solid fa-heart me-2 text-danger"></i>Saved
+              <% } else { %>
+                <i class="fa-regular fa-heart me-2"></i>Save
+              <% } %>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="photo-grid-container mb-4">
+    <div class="photo-grid">
+      <div class="main-photo">
+        <% if (listing.image && listing.image.length > 0) { %>
+        <img
+          src="<%= listing.image[0].url %>"
+          alt="main-image"
+          class="img-fluid"
+        />
+        <% } else { %>
+        <img
+          src="https://via.placeholder.com/800x500?text=No+Image+Available"
+          class="img-fluid"
+        />
+        <% } %>
+      </div>
+
+      <div class="sub-photos d-none d-md-grid">
+        <% for(let i = 1; i < 5; i++) { %> <% if (listing.image &&
+        listing.image[i]) { %>
+        <img src="<%= listing.image[i].url %>" alt="img<%= i + 1 %>" />
+        <% } else { %>
+        <div
+          class="bg-light d-flex align-items-center justify-content-center border empty-slot"
+        >
+          <i class="fa-regular fa-image text-muted opacity-25 fs-4"></i>
+        </div>
+        <% } %> <% } %>
+      </div>
+
+      <button
+        class="btn btn-light btn-sm show-all-photos"
+        data-bs-toggle="modal"
+        data-bs-target="#photoModal"
+      >
+        <i class="fa-solid fa-grid-2 me-2"></i>
+        Show all <%= listing.image ? listing.image.length : 0 %> photos
+      </button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-7">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h4 class="fw-bold mb-0">
+            Entire home hosted by <%= listing.owner.username %>
+          </h4>
+          <p class="text-muted">2 guests · 1 bedroom · 1 bed · 1 bathrooms</p>
+        </div>
+        <img
+          src="https://ui-avatars.com/api/?name=<%= listing.owner.username %>&background=fe424d&color=fff"
+          class="rounded-circle"
+          width="56"
+          height="56"
+        />
+      </div>
+
+      <hr class="my-4" />
+
+      <div class="listing-features mb-4">
+        <div class="d-flex mb-3">
+          <i class="fa-solid fa-door-open fs-4 me-3 mt-1"></i>
+          <div>
+            <p class="fw-bold mb-0">Self check-in</p>
+            <p class="text-muted small">Check yourself in with the keypad.</p>
+          </div>
+        </div>
+        <div class="d-flex mb-3">
+          <i class="fa-solid fa-medal fs-4 me-3 mt-1"></i>
+          <div>
+            <p class="fw-bold mb-0">
+              <%= listing.owner.username %> is a Superhost
+            </p>
+            <p class="text-muted small">
+              Superhosts are experienced, highly rated hosts.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <hr class="my-4" />
+      <p class="description-text"><%= listing.description %></p>
+
+      <% if(currUser && listing.owner._id.equals(currUser._id)) { %>
+      <div class="owner-actions d-flex gap-3 mt-4 mb-4">
+        <a
+          href="/listings/<%= listing._id %>/edit"
+          class="btn btn-dark edit-btn px-4"
+          >Edit Listing</a
+        >
+        <form
+          method="POST"
+          action="/listings/<%= listing._id %>?_method=DELETE"
+        >
+          <button
+            class="btn btn-outline-danger px-4"
+            onclick="return confirm('Delete this listing?')"
+          >
+            Delete
+          </button>
+        </form>
+      </div>
+      <% } %>
+
+      <hr class="my-4" />
+
+      <div class="review-section">
+        <% if(currUser) { %>
+        <h4 class="fw-bold">Leave a Review</h4>
+        <form
+          action="/listings/<%= listing._id %>/reviews"
+          method="POST"
+          novalidate
+          class="needs-validation mb-4"
+        >
+          <div class="mb-3 mt-3">
+            <label class="form-label">Rating</label>
+            <div class="star-rating">
+              <input
+                type="radio"
+                id="star5"
+                name="review[rating]"
+                value="5"
+              /><label for="star5" title="5 stars"
+                ><i class="fa-solid fa-star"></i
+              ></label>
+              <input
+                type="radio"
+                id="star4"
+                name="review[rating]"
+                value="4"
+              /><label for="star4" title="4 stars"
+                ><i class="fa-solid fa-star"></i
+              ></label>
+              <input
+                type="radio"
+                id="star3"
+                name="review[rating]"
+                value="3"
+              /><label for="star3" title="3 stars"
+                ><i class="fa-solid fa-star"></i
+              ></label>
+              <input
+                type="radio"
+                id="star2"
+                name="review[rating]"
+                value="2"
+              /><label for="star2" title="2 stars"
+                ><i class="fa-solid fa-star"></i
+              ></label>
+              <input
+                type="radio"
+                id="star1"
+                name="review[rating]"
+                value="1"
+                checked
+              /><label for="star1" title="1 star"
+                ><i class="fa-solid fa-star"></i
+              ></label>
+            </div>
+          </div>
+          <div class="mb-3 mt-3">
+            <label for="comment" class="form-label">Comments</label>
+            <textarea
+              name="review[comment]"
+              id="comment"
+              cols="30"
+              rows="4"
+              class="form-control"
+              required
+              placeholder="How was your stay?"
+            ></textarea>
+            <div class="invalid-feedback">
+              Please add a comment to submit your review.
+            </div>
+          </div>
+          <button class="btn btn-outline-dark px-4">Submit</button>
+        </form>
+        <% } %> <% if(listing.reviews.length > 0) { %>
+        <hr class="my-4" />
+        <h5 class="fw-bold mb-3">Past Reviews</h5>
+        <div class="row">
+          <% for(review of listing.reviews) { %>
+          <div class="col-12 col-lg-6 mb-3">
+            <div class="card review-card shadow-sm h-100">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-2">
+                  <i class="fa-solid fa-circle-user fa-2xl text-muted"></i>
+                  <h6 class="card-title mb-0 ms-2">
+                    @<%= review.author.username %>
+                  </h6>
+                </div>
+                <p class="card-text mb-1">
+                  <% for(let i=0; i<5; i++) { %>
+                  <i
+                    class="fa-<%= i < review.rating ? 'solid' : 'regular' %> fa-star small"
+                    style="color: #ff385c"
+                  ></i>
+                  <% } %>
+                </p>
+                <p class="card-text text-muted small"><%= review.comment %></p>
+
+                <% if(currUser && review.author._id.equals(currUser._id)) { %>
+                <form
+                  method="POST"
+                  action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+                >
+                  <button class="btn btn-sm btn-dark mt-2">
+                    Delete Review
+                  </button>
+                </form>
+                <% } %>
+              </div>
+            </div>
+          </div>
+          <% } %>
+        </div>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="col-md-5">
+      <div class="sticky-top" style="top: 80px; z-index: 5">
+        <div class="card reserve-card shadow p-4 border-1">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <span class="fs-4 fw-bold"
+                >₹<%= listing.price.toLocaleString("en-IN") %></span
+              >
+              <span class="text-muted">per night</span>
+            </div>
+          </div>
+
+          <form action="/listings/<%= listing._id %>/bookings" method="POST">
+            <div class="booking-inputs border rounded-3 mb-3">
+              <div class="row m-0 border-bottom">
+                <div class="col-6 p-2 border-end small fw-bold">
+                  <label for="checkIn" class="form-label mb-0">CHECK-IN</label>
+                  <input
+                    type="date"
+                    name="booking[checkIn]"
+                    id="checkIn"
+                    class="form-control border-0 p-0 shadow-none bg-transparent"
+                    required
+                  />
+                </div>
+                <div class="col-6 p-2 small fw-bold">
+                  <label for="checkOut" class="form-label mb-0">CHECKOUT</label>
+                  <input
+                    type="date"
+                    name="booking[checkOut]"
+                    id="checkOut"
+                    class="form-control border-0 p-0 shadow-none bg-transparent"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="p-2 small fw-bold">
+                <label for="guests" class="form-label mb-0">GUESTS</label>
+                <select
+                  name="booking[guests]"
+                  id="guests"
+                  class="form-select border-0 p-0 shadow-none small bg-transparent"
+                >
+                  <option value="1">1 guest</option>
+                  <option value="2">2 guests</option>
+                  <option value="3">3 guests</option>
+                  <option value="4">4 guests</option>
+                </select>
+              </div>
+            </div>
+            <button
+              type="submit"
+              class="btn btn-danger w-100 py-3 fw-bold mb-3"
+              style="background-color: #ff385c"
+            >
+              Reserve
+            </button>
+          </form>
+          <hr />
+          <div class="d-flex justify-content-between fw-bold fs-5">
+            <span>Total before taxes</span>
+            <span>₹<%= listing.price.toLocaleString("en-IN") %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="photoModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content">
+      <div class="modal-header border-0 sticky-top bg-white">
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body p-md-5">
+        <div class="container">
+          <div class="row g-4 justify-content-center">
+            <div class="col-lg-8">
+              <h3 class="fw-bold mb-4">All Photos</h3>
+              <% if (listing.image) { %> <% for(let img of listing.image) { %>
+              <div class="mb-4 text-center">
+                <img
+                  src="<%= img.url %>"
+                  class="img-fluid rounded shadow-sm"
+                  alt="listing-photo"
+                  style="max-height: 80vh; width: auto"
+                />
+              </div>
+              <% } %> <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

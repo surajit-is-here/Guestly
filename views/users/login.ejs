@@ -1,0 +1,62 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-5 mb-5 justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+            <div class="p-4 text-center" style="background: linear-gradient(135deg, #22ad5c 0%, #1a8a49 100%);">
+                <h3 class="text-white fw-bold mb-0">Welcome Back</h3>
+                <small class="text-white-50">Please enter your details</small>
+            </div>
+            
+            <div class="card-body p-4 p-md-5">
+                <form action="/login" method="POST" class="needs-validation" novalidate>
+                    <div class="mb-4">
+                        <label for="username" class="form-label small fw-bold text-uppercase text-muted">Username</label>
+                        <input 
+                            name="username" 
+                            id="username" 
+                            type="text" 
+                            class="form-control form-control-lg border-0 bg-light rounded-3" 
+                            placeholder="Enter username"
+                            required 
+                        />
+                        <div class="invalid-feedback">Username is required.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between">
+                            <label for="password" class="form-label small fw-bold text-uppercase text-muted">Password</label>
+                            <a href="#" class="small text-success text-decoration-none">Forgot?</a>
+                        </div>
+                        <input 
+                            name="password" 
+                            id="password" 
+                            type="password" 
+                            class="form-control form-control-lg border-0 bg-light rounded-3" 
+                            placeholder="••••••••"
+                            required 
+                        />
+                        <div class="invalid-feedback">Password is required.</div>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" value="" id="rememberMe">
+                        <label class="form-check-label small text-muted" for="rememberMe">
+                            Remember me for 30 days
+                        </label>
+                    </div>
+
+                    <div class="d-grid">
+                        <button class="btn btn-success btn-lg rounded-3 fw-bold py-3 shadow-sm">Log In</button>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <p class="small text-muted mb-0">Don't have an account? 
+                            <a href="/signup" class="text-success fw-bold text-decoration-none">Create one</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

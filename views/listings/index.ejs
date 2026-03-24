@@ -1,0 +1,52 @@
+<% layout("/layouts/boilerplate") -%>
+
+
+
+<div class="sort-container mb-4 d-flex justify-content-end">
+    <button id="sort-price" class="btn btn-outline-dark rounded-pill px-4">
+        <i class="fa-solid fa-arrow-up-wide-short me-2"></i>sort by price
+    </button>
+</div>
+
+<div class="row row-cols-lg-4 row-cols-md-3 row-cols-sm-2 g-4" id="listings-container">
+  <% for(let listing of allListings) { %>
+
+  <div class="col filter-card" data-title="<%= listing.title.toLowerCase() %>">
+    <a href="/listings/<%= listing._id %>" class="listing-link">
+      <div class="card listing-card h-100">
+        <img
+          src="<%= listing.image[0].url %>"
+          class="card-img-top listing-img"
+          alt="listing image"
+        />
+
+        <div class="card-body">
+          <h5 class="card-title"><%= listing.title %></h5>
+
+          <p class="card-text text-muted">
+            <%= listing.location %>, <%= listing.country %>
+          </p>
+
+          <p class="card-text fw-bold">
+            <% if (listing.price != null) { %>
+              ₹<%= listing.price.toLocaleString("en-IN") %> / night
+            <% } else { %>
+              ₹ Price Unavailable / night
+            <% } %>
+          </p>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <% } %>
+</div>
+
+<div id="no-results" class="text-center mt-5" style="display: none;">
+    <div class="no-results-content">
+        <i class="fa-solid fa-magnifying-glass fa-3x mb-3 text-muted"></i>
+        <h4 class="text-muted">No listings found matching your search</h4>
+        <p class="text-secondary">Try checking your spelling or searching for a different destination.</p>
+    </div>
+</div>
+</div>

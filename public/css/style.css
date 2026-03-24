@@ -1,0 +1,649 @@
+/* NAVBAR BASE */
+
+.navbar {
+    height: 72px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    background-color: #ffffff;
+    transition: box-shadow 0.2s ease;
+}
+
+.navbar:hover {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* BRAND */
+
+.navbar-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ff385c !important;
+    letter-spacing: 0.3px;
+}
+
+.navbar-brand i {
+    font-size: 1.5rem;
+}
+
+/* NAV LINKS */
+
+.navbar-nav .nav-link {
+    color: #222;
+    font-weight: 500;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    transition: color 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ff385c;
+}
+
+/* SEARCH BAR */
+
+.navbar form {
+    background: white;
+    border-radius: 40px;
+    border: 1px solid #dddddd;
+    padding: 4px 8px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.2s ease;
+}
+
+.navbar form:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.navbar .form-control {
+    border: none;
+    box-shadow: none;
+    font-size: 0.9rem;
+}
+
+.navbar .form-control:focus {
+    box-shadow: none;
+}
+
+/* SEARCH BUTTON */
+
+.navbar form {
+    background: white;
+    border-radius: 40px;
+    border: 1px solid #dddddd;
+    padding: 4px 8px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
+}
+
+.navbar form:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* PROFILE MENU */
+
+.dropdown button {
+    padding: 6px 14px;
+    background: white;
+    border: 1px solid #dddddd;
+    transition: box-shadow 0.2s ease;
+}
+
+.dropdown button:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* DROPDOWN */
+
+.dropdown-menu {
+    border-radius: 12px;
+    border: 1px solid #eeeeee;
+    padding: 8px 0;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.dropdown-item {
+    padding: 10px 18px;
+    font-size: 0.95rem;
+}
+
+.dropdown-item:hover {
+    background-color: #f7f7f7;
+}
+
+.search-results {
+    position: absolute;
+    top: 45px;
+    left: 0;
+    width: 100%;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    z-index: 999;
+}
+
+.result-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+}
+
+.result-item:last-child {
+    border-bottom: none;
+}
+
+.result-item a {
+    text-decoration: none;
+    color: #333;
+    display: block;
+    font-weight: 500;
+}
+
+.result-item:hover {
+    background-color: #f7f7f7;
+}
+
+/* FOOTER */
+
+.footer {
+    background-color: #ffffff;
+    border-top: 1px solid #dddddd;
+    padding: 20px 40px;
+    margin-top: 40px;
+    position: relative;
+    z-index: 1000;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-left span,
+.footer-left a {
+    margin-right: 10px;
+    color: #555;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.footer-left a:hover {
+    text-decoration: underline;
+}
+
+.footer-center a {
+    margin-right: 20px;
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+}
+
+.footer-center a:hover {
+    color: #000;
+}
+
+.footer-right a {
+    margin-left: 15px;
+    font-size: 18px;
+    color: #555;
+}
+
+.footer-right a:hover {
+    color: #ff385c;
+}
+
+/* card styling */
+/* LISTING CARD CONTAINER */
+.listing-card {
+    border: none !important;
+    margin-bottom: 2rem;
+    transition: transform 0.2s ease;
+}
+
+/* HOVER EFFECT */
+.listing-card:hover {
+    /* Lift the card and deepen the shadow instead of just scaling */
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* LISTING IMAGE */
+.listing-img {
+    width: 100%;
+    height: 18rem !important;
+    /* Fixed height for uniformity */
+    object-fit: cover;
+    /* Match the card's top corners perfectly */
+    border-radius: 1.5rem 1.5rem 0 0 !important;
+    transition: transform 0.5s ease;
+}
+
+/* Slight zoom on image when card is hovered */
+.listing-card:hover .listing-img {
+    transform: scale(1.05);
+}
+
+/* TYPOGRAPHY & BODY */
+.listing-link {
+    text-decoration: none !important;
+    color: inherit;
+}
+
+.card-body {
+    padding: 1rem 0.5rem !important;
+}
+
+.card-title {
+    font-weight: 600 !important;
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+    color: #222;
+}
+
+.card-text.text-muted {
+    font-size: 0.9rem;
+    color: #717171 !important;
+    /* Professional gray used by Airbnb */
+}
+
+.card-text.fw-bold {
+    margin-top: 0.5rem;
+    color: #222;
+    font-size: 0.95rem;
+}
+
+/* New add form*/
+.form-control {
+    padding: 0.8rem 1rem;
+    border: 1px solid #ced4da;
+    border-radius: 0.5rem !important;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+    border-color: #fe424d;
+    box-shadow: 0 0 0 0.25rem rgba(254, 66, 77, 0.1);
+    outline: none;
+}
+
+.form-label {
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+    color: #444;
+}
+
+.btn-dark {
+    background-color: #fe424d !important;
+    border: none !important;
+    font-weight: 600;
+    padding: 0.8rem;
+    border-radius: 0.6rem !important;
+}
+
+.btn-dark:hover {
+    background-color: #e33b45 !important;
+}
+
+#sort-price {
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid #dddddd;
+    color: #222;
+    transition: all 0.2s ease;
+}
+
+#sort-price:hover {
+    background-color: #f7f7f7;
+    border-color: #222;
+    color: #000;
+}
+
+#sort-price:active {
+    transform: scale(0.96);
+}
+
+.index-res-card:hover {
+    transform: scale(1.02);
+    /* Subtle lift only on index */
+}
+
+.card-img-top {
+    border-radius: 1rem !important;
+    width: 100%;
+    object-fit: cover;
+}
+
+/* --- SHOW PAGE SPECIFIC (Isolated) --- */
+.show-container {
+    margin-top: 2rem;
+    padding-bottom: 5rem;
+}
+
+/* The Bento Grid */
+.photo-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 180px 180px;
+    gap: 8px;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+}
+
+.main-photo {
+    grid-row: 1 / 3;
+}
+
+.main-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sub-photos {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 8px;
+}
+
+.sub-photos img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Sticky Sidebar */
+.reserve-card {
+    position: sticky;
+    top: 40px;
+    left: 70px;
+    border: 1px solid #dddddd !important;
+    border-radius: 12px !important;
+    box-shadow: rgba(0, 0, 0, 0.12) 0px 6px 16px !important;
+    padding: 24px;
+    background-color: white;
+}
+
+
+.btn-reserve {
+    background-color: #ff385c !important;
+    border: none !important;
+    font-weight: 600;
+    padding: 12px;
+}
+
+
+/* REVIEW SECTION STYLING */
+.review-card {
+    border: 1px solid #ebebeb !important;
+    border-radius: 12px !important;
+    padding: 10px;
+    transition: all 0.3s ease;
+}
+
+.review-card:hover {
+    border-color: #222 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+.review-card .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.review-card .card-text {
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* User Avatar placeholder color */
+.user-avatar i {
+    color: #717171;
+}
+
+/* Form refinement */
+textarea.form-control {
+    border-radius: 8px !important;
+    background-color: #f8f9fa;
+}
+
+textarea.form-control:focus {
+    background-color: #fff;
+}
+
+/* MODERN STAR RATING */
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    /* Allows us to highlight previous stars on hover */
+    justify-content: flex-end;
+}
+
+.star-rating input {
+    display: none;
+    /* Hide the actual radio buttons */
+}
+
+.star-rating label {
+    font-size: 1.5rem;
+    color: #ddd;
+    /* Default gray star */
+    cursor: pointer;
+    transition: color 0.2s ease-in-out;
+    padding: 0 2px;
+}
+
+/* Hover effect: Light up stars on hover */
+.star-rating label:hover,
+.star-rating label:hover~label,
+.star-rating input:checked~label {
+    color: #ffb400;
+    /* Play Store/Gold Yellow */
+}
+
+/* Scale up slightly on click */
+.star-rating label:active {
+    transform: scale(0.9);
+}
+
+/* stylign the header of the main page */
+.listing-header {
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: #222222;
+    letter-spacing: -0.5px;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+
+.navbar {
+    /* Use a semi-transparent white with a blur effect */
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(10px);
+    /* This creates the "frost" effect */
+    -webkit-backdrop-filter: blur(10px);
+    /* For Safari support */
+
+    /* Optional: Smooth transition if you change transparency on scroll */
+    transition: all 0.3s ease-in-out;
+}
+
+/* Ensure the border isn't too harsh against the transparency */
+.border-bottom {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+
+
+/* Dropdown styling */
+
+.dropdown-menu.show {
+    display: block !important;
+    animation: macBreathingOut 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transform-origin: top right;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.navbar .dropdown-menu {
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    background-color: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(15px) saturate(180%);
+    -webkit-backdrop-filter: blur(15px) saturate(180%);
+    border-radius: 14px !important;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15) !important;
+    padding: 8px !important;
+    margin-top: 10px !important;
+}
+
+/* 3. Dropdown Items */
+.navbar .dropdown-item {
+    border-radius: 8px !important;
+    margin: 2px 0;
+    padding: 8px 16px !important;
+    font-weight: 500;
+    color: #333;
+    transition: all 0.15s ease;
+}
+
+.navbar .dropdown-item:hover {
+    background-color: #007aff !important;
+    color: white !important;
+}
+
+/* Animation Keyframes */
+@keyframes macBreathingOut {
+    0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(-15px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* --- Photo Grid Layout --- */
+.photo-grid-container {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.photo-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 10px;
+    height: 450px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* --- Main Photo (Left) --- */
+.main-photo {
+    width: 100%;
+    height: 100%;
+}
+
+.main-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- Sub-Photos Grid (Right) --- */
+.sub-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* 2 columns */
+    grid-template-rows: 1fr 1fr;
+    /* 2 rows */
+    gap: 10px;
+    height: 100%;
+    /* Ensures it matches the main photo height */
+}
+
+/* --- Standard Image & Slot Styling --- */
+.sub-photos img,
+.empty-slot {
+    width: 100%;
+    height: 100%;
+    /* Fill the grid cell */
+    aspect-ratio: 1 / 1;
+    /* Magic for square appearance */
+    object-fit: cover;
+    border-radius: 4px;
+    transition: filter 0.3s ease;
+}
+
+.photo-grid img:hover {
+    filter: brightness(0.9);
+    cursor: pointer;
+}
+
+/* --- Empty Placeholder Slots --- */
+.empty-slot {
+    background-color: #f7f7f7 !important;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-slot i {
+    color: #b0b0b0;
+}
+
+/* --- "Show all photos" Button --- */
+.show-all-photos {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 10;
+
+    /* Modern Styling */
+    background-color: white !important;
+    color: #222222 !important;
+    border: 1px solid #222222 !important;
+    border-radius: 8px !important;
+    padding: 7px 15px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.show-all-photos:hover {
+    background-color: #f7f7f7 !important;
+    cursor: pointer;
+}
+
+/* --- Responsive Fix for Mobile --- */
+@media (max-width: 768px) {
+    .photo-grid {
+        grid-template-columns: 1fr;
+        /* Stack on small screens */
+        height: 300px;
+    }
+
+    .sub-photos {
+        display: none;
+        /* Airbnb hides the grid on mobile */
+    }
+}
+
+/* Dashboard */
+.nav-link.text-primary:hover {
+    color: #0d6efd !important;
+    text-decoration: underline;
+}
+
+/* Icon styling */
+.fa-gauge-high {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
