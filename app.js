@@ -26,7 +26,7 @@ const app = express();
 
 // --- 1. Database Connection ---
 async function main() {
-    await mongoose.connect("mongodb+srv://surajit:das123@cluster0.xotdbgp.mongodb.net/Airbnb");
+    await mongoose.connect(process.env.MONGO_URI);
 }
 
 main()
