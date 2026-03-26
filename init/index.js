@@ -1,9 +1,14 @@
+if(process.env.NODE_ENV!="production")
+    {
+        require("dotenv").config();
+    }
+
 const mongoose = require("mongoose");
 const initData = require("./data.js");
 const Listing = require("../models/listing.js");
 
 // Connection string
-const MONGO_URL = "mongodb+srv://surajit:das123@cluster0.xotdbgp.mongodb.net/Airbnb";
+const MONGO_URL = process.env.MONGO_URI;
 
 main()
     .then(() => {
