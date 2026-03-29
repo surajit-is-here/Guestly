@@ -76,6 +76,11 @@ app.use((req, res, next) => {
 });
 
 // --- 6. Routes ---
+
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
+
 app.use("/listings/:id/reviews", reviewRouter); 
 app.use("/listings/:id/wishlist", wishlistRouter);
 app.use("/listings", listingRouter);
