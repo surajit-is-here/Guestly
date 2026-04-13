@@ -17,9 +17,9 @@ const wishlistRouter = require("./Routes/wishlist.js");
 // Models
 const User = require("./models/user.js");
 
-// Routes - Cleaned up imports
+// Routes
 const listingRouter = require("./Routes/listing.js");
-const reviewRouter = require("./Routes/review.js"); // Updated name for consistency
+const reviewRouter = require("./Routes/review.js");
 const userRouter = require("./Routes/user.js");
 
 const app = express();
@@ -46,7 +46,7 @@ app.use(methodOverride("_method"));
 
 // --- 4. Session Configuration ---
 const sessionOptions = {
-    secret: "mysupersecretcode",
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: true,
     cookie: {
