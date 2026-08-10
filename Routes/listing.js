@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const wrapAsync = require("../utils/wrapAsync.js");
-const { isLoggedIn } = require("../middleware/authentication.js");
+const { isLoggedIn, isOwner } = require("../middleware/authentication.js");
 const { validateListing } = require("../middleware/validateListing.js");
 
 // Models
@@ -34,15 +34,16 @@ router.get("/new", isLoggedIn, listingController.renderNewForm);
 router.route("/:id")
     .get(wrapAsync(listingController.showListing))
     .put(
-        isLoggedIn, 
+        isLoggedIn,
+        isOwner,
         upload.array("listing[image]", 5), // Added for multi-image updates
         validateListing, 
         wrapAsync(listingController.updateListing)
     )
-    .delete(isLoggedIn, wrapAsync(listingController.destroyListing));
+    .delete(isLoggedIn, isOwner, wrapAsync(listingController.destroyListing));
 
 // EDIT (Render Form)
-router.get("/:id/edit", isLoggedIn, wrapAsync(listingController.renderEditForm));
+router.get("/:id/edit", isLoggedIn, isOwner, wrapAsync(listingController.renderEditForm));
 
 // --- BOOKING ROUTE ---
 router.post("/:id/bookings", isLoggedIn, wrapAsync(async (req, res) => {
