@@ -2,8 +2,17 @@ const Listing = require("../models/listing");
 
 // INDEX
 module.exports.index = async (req, res) => {
-    const allListings = await Listing.find({});
-    res.render("listings/index.ejs", { allListings });
+    const listingsPerPage = 8;
+    const page = Math.max(1, parseInt(req.query.page) || 1);
+
+    const totalListings = await Listing.countDocuments({});
+    const totalPages = Math.ceil(totalListings / listingsPerPage);
+
+    const allListings = await Listing.find({})
+        .skip((page - 1) * listingsPerPage)
+        .limit(listingsPerPage);
+
+    res.render("listings/index.ejs", { allListings, currentPage: page, totalPages });
 };
 
 // NEW (Render Form)
@@ -98,4 +107,4 @@ module.exports.destroyListing = async (req, res) => {
     await Listing.findByIdAndDelete(id);
     req.flash("success", "Listing Deleted!");
     res.redirect("/listings");
-}; 
+};
